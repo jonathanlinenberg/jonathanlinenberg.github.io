@@ -26,7 +26,7 @@ const es: typeof en = {
     tagline: "SRE / Platform Engineer Senior: plataformas de Kubernetes y nube confiables, seguras y eficientes en costos.",
     downloadCv: "Descargá mi currículum",
     cvHref: "/cv/Jonathan-Linenberg-CV-es.pdf",
-    photo: { src: "/images/profile.svg", alt: "Retrato de Jonathan Linenberg" },
+    photo: { src: "/images/profile.webp", alt: "Retrato de Jonathan Linenberg" },
   },
   about: {
     title: "Sobre mí",

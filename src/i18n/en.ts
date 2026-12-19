@@ -25,7 +25,7 @@ export default {
     tagline: "Senior SRE / Platform Engineer: reliable, secure and cost-efficient Kubernetes and cloud platforms.",
     downloadCv: "Download my resume",
     cvHref: "/cv/Jonathan-Linenberg-Resume-en.pdf",
-    photo: { src: "/images/profile.svg", alt: "Portrait of Jonathan Linenberg" },
+    photo: { src: "/images/profile.webp", alt: "Portrait of Jonathan Linenberg" },
   },
   about: {
     title: "About",

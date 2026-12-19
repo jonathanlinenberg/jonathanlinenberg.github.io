@@ -18,7 +18,7 @@ const t = useTranslations(getLocale(Astro.url));
       </a>
     </div>
     <figure class="photo">
-      <img src={t.hero.photo.src} alt={t.hero.photo.alt} width="400" height="500" />
+      <img src={t.hero.photo.src} alt={t.hero.photo.alt} width="560" height="700" fetchpriority="high" decoding="async" />
     </figure>
   </section>
 
