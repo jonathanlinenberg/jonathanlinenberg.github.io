@@ -1,0 +1,5 @@
+# Pinned to the versions known to work together.
+rendercv[full]==2.2
+rendercv-fonts==0.4.0
+click==8.1.8
+typer==0.15.1

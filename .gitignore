@@ -7,3 +7,5 @@ dist/
 
 # Local tooling guidance (not published)
 CLAUDE.md
+.venv-cv/
+cv/.build/

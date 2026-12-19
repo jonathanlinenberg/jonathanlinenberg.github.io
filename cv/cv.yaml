@@ -1,0 +1,167 @@
+# Single source of truth for the resume PDFs and the portfolio content.
+# Any value written as `{ en: ..., es: ... }` is translated; everything else is shared.
+# Build the PDFs with `npm run cv`. The site reads this file at build time.
+# Contact details (email, phone) are intentionally left out: the repository is public.
+
+profile:
+  name: Jonathan Linenberg
+  location: Buenos Aires, Argentina
+  social:
+    - { network: LinkedIn, username: jonathan-linenberg }
+    - { network: GitHub, username: jonathanlinenberg }
+
+sections:
+  summary: { en: Summary, es: Resumen }
+  experience: { en: Experience, es: Experiencia }
+  certifications: { en: Certifications, es: Certificaciones }
+  education: { en: Education, es: Educación }
+  skills: { en: Skills, es: Habilidades }
+
+summary:
+  en: >-
+    Senior SRE/Platform Engineer with 10+ years operating and scaling Kubernetes and cloud
+    platforms (AWS). Deep experience in CI/CD (GitLab/Jenkins/ArgoCD), observability, and
+    container hardening. Focused on reliability, security, and cost efficiency for engineering teams.
+  es: >-
+    SRE/Platform Engineer Senior con más de 10 años operando y escalando plataformas de Kubernetes
+    y nube (AWS). Amplia experiencia en CI/CD (GitLab/Jenkins/ArgoCD), observabilidad y
+    hardening de contenedores. Enfocado en confiabilidad, seguridad y eficiencia de costos para
+    equipos de ingeniería.
+
+experience:
+  - company: Global Logic (Hitachi Group) - Everbridge
+    position: { en: Platform Engineer, es: Platform Engineer }
+    location: Vienna, VA, USA
+    start: 2025-06
+    end: null
+    summary:
+      en: Led the Kubernetes platform and delivery tooling, enabling engineering teams with secure, consistent environments.
+      es: Lideré la plataforma de Kubernetes y las herramientas de entrega, habilitando a los equipos de ingeniería con entornos seguros y consistentes.
+    highlights:
+      - en: Designed and maintained reusable GitLab CI/CD pipelines for microservices, cutting delivery time and reducing failed deploys.
+        es: Diseñé y mantuve pipelines reutilizables de GitLab CI/CD para microservicios, reduciendo el tiempo de entrega y los despliegues fallidos.
+      - en: Provided platform support to development and engineering squads (onboarding, deploy debugging, performance and reliability reviews).
+        es: Brindé soporte de plataforma a los squads de desarrollo e ingeniería (onboarding, debugging de despliegues, revisiones de performance y confiabilidad).
+      - en: Hardened container supply chain by remediating vulnerabilities flagged by Tattler, Trivy, and Snyk (base images, dependencies, runtime policies).
+        es: Fortalecí la cadena de suministro de contenedores remediando vulnerabilidades detectadas por Tattler, Trivy y Snyk (imágenes base, dependencias, políticas de runtime).
+      - en: Integrated new Kubernetes apps with client platforms (networking, secrets management, observability, RBAC) with compliance and traceability.
+        es: Integré nuevas aplicaciones de Kubernetes con las plataformas de clientes (networking, gestión de secretos, observabilidad, RBAC) con cumplimiento y trazabilidad.
+    tags: [Kubernetes, GitLab CI/CD, Trivy, Snyk]
+
+  - company: IPSY
+    position: { en: Senior Site Reliability Engineer, es: Site Reliability Engineer Senior }
+    location: San Mateo, CA, USA
+    start: 2022-02
+    end: 2025-04
+    summary:
+      en: Drove reliability, observability, and cost efficiency across AWS workloads.
+      es: Impulsé la confiabilidad, la observabilidad y la eficiencia de costos en cargas de trabajo de AWS.
+    highlights:
+      - en: Built end-to-end monitoring and observability practices to improve detection and response.
+        es: Construí prácticas de monitoreo y observabilidad de punta a punta para mejorar la detección y la respuesta.
+      - en: Developed Slack bot–driven incident automations in Python, reducing time-to-resolution by ~25%.
+        es: Desarrollé automatizaciones de incidentes con bots de Slack en Python, reduciendo el tiempo de resolución en ~25%.
+      - en: Led AWS cost optimization, identifying ~$2.2M in savings through rightsizing and scheduled shutdowns.
+        es: Lideré la optimización de costos de AWS, identificando ~USD 2,2 M de ahorro mediante rightsizing y apagados programados.
+    tags: [AWS, Observability, Python, FinOps]
+
+  - company: Zuora
+    position: { en: Senior SiteOps, es: SiteOps Senior }
+    location: Redwood City, CA, USA
+    start: 2019-10
+    end: 2022-01
+    summary:
+      en: Automated SiteOps workflows and strengthened incident prevention.
+      es: Automaticé los flujos de trabajo de SiteOps y reforcé la prevención de incidentes.
+    highlights:
+      - en: Automated operations with Ansible and GitLab CI/CD to standardize deployments.
+        es: Automaticé operaciones con Ansible y GitLab CI/CD para estandarizar los despliegues.
+      - en: Managed high-severity incidents and produced actionable postmortems.
+        es: Gestioné incidentes de alta severidad y elaboré postmortems accionables.
+      - en: Implemented tracing and preventive monitoring to reduce recurring issues.
+        es: Implementé trazabilidad y monitoreo preventivo para reducir problemas recurrentes.
+    tags: [Ansible, GitLab CI/CD, Incident response]
+
+  - company: SAKLA
+    position: { en: IT Foundation Manager, es: Gerente de Fundamentos de TI }
+    location: CABA, Bs As, ARG
+    start: 2015-10
+    end: 2019-09
+    summary:
+      en: Delivered technology foundations for a multi-tenant real estate business.
+      es: Entregué las bases tecnológicas de un negocio inmobiliario multi-tenant.
+    highlights:
+      - en: Designed core technology solutions for property operations across multiple tenants.
+        es: Diseñé las soluciones tecnológicas centrales para la operación de propiedades de múltiples tenants.
+      - en: Built SharePoint workspaces to manage building documentation and compliance centrally.
+        es: Construí espacios de trabajo en SharePoint para gestionar de forma centralizada la documentación y el cumplimiento de los edificios.
+    tags: [SharePoint, IT management]
+
+  - company: Hewlett Packard Enterprise Services (HPE)
+    position: { en: UNIX System Administrator, es: Administrador de Sistemas UNIX }
+    location: CABA, Bs As, ARG
+    start: 2009-09
+    end: 2015-09
+    summary: null
+    highlights:
+      - en: UNIX Building Team in platforms like HP-UX, Linux, Solaris and IBM AIX.
+        es: Equipo de construcción UNIX en plataformas como HP-UX, Linux, Solaris e IBM AIX.
+      - en: Remote enclosure and single blades setup.
+        es: Configuración remota de enclosures y blades individuales.
+    tags: [HP-UX, Linux, Solaris, AIX]
+
+certifications:
+  - institution: Google Cloud
+    name: Cloud Digital Leader
+    url: https://cloud.google.com/learn/certification/cloud-digital-leader
+    start: 2025-09
+    end: 2028-09
+  - institution: AWS
+    name: SysOps Administrator - Associate
+    url: https://aws.amazon.com/certification/certified-sysops-admin-associate/
+    start: 2025-01
+    end: 2028-01
+  - institution: AWS
+    name: Cloud Practitioner
+    url: https://aws.amazon.com/certification/certified-cloud-practitioner/
+    start: 2020-11
+    end: 2023-11
+  - { institution: Hewlett Packard Enterprise, name: HP2-T21 Administering HP Server Solutions, date: 2014-07 }
+  - { institution: Novell, name: Linux Professional 11, date: 2014-06 }
+  - { institution: Red Hat, name: System Administrator, date: 2014-02 }
+  - { institution: Novell, name: Linux Administrator 11, date: 2012-10 }
+  - { institution: Hewlett Packard Enterprise, name: HP-UX System Administrator 11v3, date: 2011-10 }
+
+education:
+  - institution: Universidad Tecnológica Nacional
+    area: { en: Computer Science, es: Ciencias de la Computación }
+    degree: M.C.A.
+    location: Pacheco, Bs As, ARG
+    start: 2004-03
+    end: null
+  - institution: Instituto Educacional Duayen
+    area: { en: Computer Analyst, es: Analista de Computación }
+    degree: B.Sc(IT)
+    location: CABA, Bs As, ARG
+    start: 1998-03
+    end: 2002-12
+
+skills:
+  - label: { en: Languages, es: Idiomas }
+    items:
+      - { en: English (fluent), es: Inglés (fluido) }
+      - { en: Spanish (native), es: Español (nativo) }
+  - label: Kubernetes
+    items: [EKS, Rancher]
+  - label: { en: Containers, es: Contenedores }
+    items: [Docker, WASM, Helm]
+  - label: CI/CD
+    items: [GitLab, Jenkins, ArgoCD]
+  - label: IaC
+    items: [Terraform]
+  - label: { en: Observability, es: Observabilidad }
+    items: [Datadog, Prometheus, Grafana, Wavefront, Sumo Logic]
+  - label: Cloud
+    items: [AWS]
+  - label: { en: Container security, es: Seguridad de contenedores }
+    items: [Trivy, Snyk]

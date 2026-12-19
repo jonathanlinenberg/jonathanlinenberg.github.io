@@ -12,6 +12,7 @@ const t = useTranslations(getLocale(Astro.url));
       <h1>{t.hero.name}</h1>
       <ul class="roles">{t.hero.roles.map((r) => <li>{r}</li>)}</ul>
       <p class="tagline">{t.hero.tagline}</p>
+      <p class="location">📍 {t.hero.location}</p>
       <a class="cta" href={t.hero.cvHref} download>
         <span aria-hidden="true">↓</span> {t.hero.downloadCv}
       </a>
@@ -25,7 +26,16 @@ const t = useTranslations(getLocale(Astro.url));
     <h2><span>01</span> {t.about.title}</h2>
     <p class="lead">{t.about.body}</p>
     <h3 class="mono-title">{t.about.stackTitle}</h3>
-    <ul class="tags">{t.about.stack.map((s) => <li>{s}</li>)}</ul>
+    <dl class="skills">
+      {
+        t.about.skills.map((group) => (
+          <>
+            <dt>{group.label}</dt>
+            <dd><ul class="tags">{group.items.map((item) => <li>{item}</li>)}</ul></dd>
+          </>
+        ))
+      }
+    </dl>
   </section>
 
   <section id="experience">
@@ -37,7 +47,9 @@ const t = useTranslations(getLocale(Astro.url));
             <div class="meta">
               <span class="period">{e.period}</span>
               <h3>{e.role} <span class="at">@ {e.company}</span></h3>
+              <span class="where">{e.location}</span>
             </div>
+            {e.summary && <p class="job-summary">{e.summary}</p>}
             <ul class="bullets">{e.bullets.map((b) => <li>{b}</li>)}</ul>
             <ul class="tags">{e.tags.map((tag) => <li>{tag}</li>)}</ul>
           </li>
@@ -73,6 +85,20 @@ const t = useTranslations(getLocale(Astro.url));
               <h3>{e.title}</h3>
               <p>{e.institution}</p>
             </div>
+          </li>
+        ))
+      }
+    </ul>
+    <h3 class="mono-title">{t.education.certificationsTitle}</h3>
+    <ul class="certs">
+      {
+        t.education.certifications.map((c) => (
+          <li>
+            <span class="period">{c.period}</span>
+            <span>
+              {c.href ? <a href={c.href} target="_blank" rel="noopener noreferrer">{c.name}</a> : c.name}
+              <span class="at"> · {c.issuer}</span>
+            </span>
           </li>
         ))
       }
@@ -116,6 +142,7 @@ const t = useTranslations(getLocale(Astro.url));
   h1 { font-size: clamp(2.4rem, 7vw, 4.4rem); line-height: 1.05; margin: 0.3rem 0 1rem; }
   .roles { list-style: none; display: flex; flex-wrap: wrap; gap: 0.5rem; padding: 0; margin: 0 0 1.2rem; }
   .roles li { font-family: var(--mono); font-size: 0.85rem; padding: 0.2rem 0.7rem; border: 1px solid var(--accent); color: var(--accent); background: var(--accent-dim); border-radius: 0.3rem; }
+  .location { font-family: var(--mono); font-size: 0.85rem; color: var(--muted); margin: 0.6rem 0 0; }
   .tagline { max-width: 34rem; font-size: 1.2rem; color: var(--muted); }
   .cta {
     display: inline-block;
@@ -145,6 +172,8 @@ const t = useTranslations(getLocale(Astro.url));
   .timeline > li::before { content: ""; position: absolute; left: calc(-1.5rem - 6px); top: 0.45rem; width: 10px; height: 10px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 4px var(--accent-dim); }
   .period { font-family: var(--mono); font-size: 0.8rem; color: var(--warn); }
   .at { color: var(--muted); font-weight: 400; }
+  .where { font-family: var(--mono); font-size: 0.78rem; color: var(--muted); }
+  .job-summary { margin: 0.4rem 0 0; color: var(--text); }
   .bullets { margin: 0.5rem 0 0.8rem; padding-left: 1.1rem; color: var(--muted); }
 
   .grid { display: grid; gap: 1.2rem; grid-template-columns: repeat(auto-fill, minmax(17rem, 1fr)); }
@@ -156,10 +185,24 @@ const t = useTranslations(getLocale(Astro.url));
   .hobby .icon { font-size: 1.8rem; }
   .hobby p { margin-bottom: 0; }
 
+  .skills { display: grid; grid-template-columns: max-content 1fr; gap: 0.5rem 1.2rem; margin: 0; align-items: center; }
+  .skills dt { font-family: var(--mono); font-size: 0.8rem; color: var(--muted); }
+  .skills dd { margin: 0; }
+  .certs { list-style: none; padding: 0; margin: 0; display: grid; gap: 0.5rem; }
+  .certs li { display: grid; grid-template-columns: 10.5rem 1fr; gap: 1rem; }
+  .certs a { color: var(--accent); text-decoration: none; }
+  .certs a:hover { text-decoration: underline; }
   .edu { list-style: none; padding: 0; margin: 0; display: grid; gap: 1rem; }
-  .edu li { display: grid; grid-template-columns: 7rem 1fr; gap: 1rem; padding: 1rem 1.2rem; background: var(--surface); border: 1px solid var(--border); border-left: 3px solid var(--accent); border-radius: 0.4rem; }
+  .edu li { display: grid; grid-template-columns: 10.5rem 1fr; gap: 1rem; padding: 1rem 1.2rem; background: var(--surface); border: 1px solid var(--border); border-left: 3px solid var(--accent); border-radius: 0.4rem; }
   .edu p { margin: 0.2rem 0 0; color: var(--muted); }
 
   .contact { list-style: none; display: flex; gap: 1rem; padding: 0; }
   .contact a { color: var(--accent); font-family: var(--mono); }
+</style>
+
+<style>
+  @media (max-width: 36rem) {
+    .skills { grid-template-columns: 1fr; }
+    .certs li, .edu li { grid-template-columns: 1fr; gap: 0.2rem; }
+  }
 </style>

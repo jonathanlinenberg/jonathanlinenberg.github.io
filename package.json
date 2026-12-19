@@ -6,11 +6,13 @@
   "scripts": {
     "dev": "astro dev",
     "build": "astro check && astro build",
+    "cv": ".venv-cv/bin/python scripts/build_cv.py",
     "preview": "astro preview",
     "astro": "astro"
   },
   "dependencies": {
     "@astrojs/check": "^0.9.12",
+    "@rollup/plugin-yaml": "^5.1.0",
     "astro": "^7.5.2",
     "typescript": "^6.0.3"
   }
