@@ -1,4 +1,7 @@
 import type en from "./en";
+import { getCv } from "./cv";
+
+const cv = getCv("es");
 
 const es: typeof en = {
   meta: {
@@ -18,52 +21,22 @@ const es: typeof en = {
   hero: {
     greeting: "Hola, soy",
     name: "Jonathan Linenberg",
-    roles: ["DevOps", "SRE", "Platform Engineering"],
-    tagline: "Diseño infraestructura confiable y automatizada, y las plataformas sobre las que construyen los equipos.",
+    roles: ["SRE", "Platform Engineering", "DevOps"],
+    location: cv.location,
+    tagline: "SRE / Platform Engineer Senior: plataformas de Kubernetes y nube confiables, seguras y eficientes en costos.",
     downloadCv: "Descargá mi currículum",
     cvHref: "/cv/Jonathan-Linenberg-CV-es.pdf",
-    photo: { src: "/images/profile.svg", alt: "Retrato de Jonathan Linenberg" },
+    photo: { src: "/images/profile.webp", alt: "Retrato de Jonathan Linenberg" },
   },
   about: {
     title: "Sobre mí",
-    body: "Reemplazá este texto con una breve presentación: quién sos, cómo trabajás y qué te importa de la confiabilidad y la automatización.",
-    stackTitle: "Stack diario",
-    stack: ["Kubernetes", "Helm", "OpenTofu", "Terragrunt", "Go", "Python", "CI/CD", "Observabilidad"],
+    body: cv.summary,
+    stackTitle: "Habilidades",
+    skills: cv.skills,
   },
   experience: {
     title: "Experiencia",
-    items: [
-      {
-        role: "Ingeniero DevOps",
-        company: "Nombre de la empresa",
-        period: "2023 – Actualidad",
-        bullets: [
-          "Describí un logro con un resultado medible.",
-          "Describí otra responsabilidad o proyecto que lideraste.",
-        ],
-        tags: ["Kubernetes", "OpenTofu"],
-      },
-      {
-        role: "Site Reliability Engineer",
-        company: "Nombre de la empresa",
-        period: "2021 – 2023",
-        bullets: [
-          "Describí un logro con un resultado medible.",
-          "Describí otra responsabilidad o proyecto que lideraste.",
-        ],
-        tags: ["SLOs", "Respuesta a incidentes"],
-      },
-      {
-        role: "Platform Engineer",
-        company: "Nombre de la empresa",
-        period: "2019 – 2021",
-        bullets: [
-          "Describí un logro con un resultado medible.",
-          "Describí otra responsabilidad o proyecto que lideraste.",
-        ],
-        tags: ["Plataforma interna", "Golden paths"],
-      },
-    ],
+    items: cv.experience,
   },
   projects: {
     title: "Proyectos",
@@ -91,18 +64,9 @@ const es: typeof en = {
   },
   education: {
     title: "Educación",
-    items: [
-      {
-        title: "Nombre de la carrera o programa",
-        institution: "Nombre de la institución",
-        period: "2014 – 2019",
-      },
-      {
-        title: "Nombre de la certificación",
-        institution: "Organización emisora",
-        period: "2022",
-      },
-    ],
+    certificationsTitle: "Certificaciones",
+    items: cv.education,
+    certifications: cv.certifications,
   },
   hobbies: {
     title: "Hobbies",
@@ -115,7 +79,10 @@ const es: typeof en = {
   contact: {
     title: "Contacto",
     body: "¿Querés hablar de un proyecto o una oportunidad? Encontrame acá:",
-    links: [{ label: "GitHub", href: "https://github.com/jonathanlinenberg" }],
+    links: [
+      { label: "LinkedIn", href: "https://linkedin.com/in/jonathan-linenberg" },
+      { label: "GitHub", href: "https://github.com/jonathanlinenberg" },
+    ],
   },
   footer: "© 2026 Jonathan Linenberg",
 };

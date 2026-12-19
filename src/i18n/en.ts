@@ -1,3 +1,7 @@
+import { getCv } from "./cv";
+
+const cv = getCv("en");
+
 export default {
   meta: {
     title: "Jonathan Linenberg | DevOps · SRE · Platform Engineering",
@@ -16,52 +20,22 @@ export default {
   hero: {
     greeting: "Hi, I'm",
     name: "Jonathan Linenberg",
-    roles: ["DevOps", "SRE", "Platform Engineering"],
-    tagline: "I design reliable, automated infrastructure and the platforms teams build on.",
+    roles: ["SRE", "Platform Engineering", "DevOps"],
+    location: cv.location,
+    tagline: "Senior SRE / Platform Engineer: reliable, secure and cost-efficient Kubernetes and cloud platforms.",
     downloadCv: "Download my resume",
     cvHref: "/cv/Jonathan-Linenberg-Resume-en.pdf",
-    photo: { src: "/images/profile.svg", alt: "Portrait of Jonathan Linenberg" },
+    photo: { src: "/images/profile.webp", alt: "Portrait of Jonathan Linenberg" },
   },
   about: {
     title: "About",
-    body: "Replace this text with a short introduction: who you are, how you work and what you care about in reliability and automation.",
-    stackTitle: "Daily stack",
-    stack: ["Kubernetes", "Helm", "OpenTofu", "Terragrunt", "Go", "Python", "CI/CD", "Observability"],
+    body: cv.summary,
+    stackTitle: "Skills",
+    skills: cv.skills,
   },
   experience: {
     title: "Experience",
-    items: [
-      {
-        role: "DevOps Engineer",
-        company: "Company name",
-        period: "2023 – Present",
-        bullets: [
-          "Describe an achievement with a measurable result.",
-          "Describe another responsibility or project you led.",
-        ],
-        tags: ["Kubernetes", "OpenTofu"],
-      },
-      {
-        role: "Site Reliability Engineer",
-        company: "Company name",
-        period: "2021 – 2023",
-        bullets: [
-          "Describe an achievement with a measurable result.",
-          "Describe another responsibility or project you led.",
-        ],
-        tags: ["SLOs", "Incident response"],
-      },
-      {
-        role: "Platform Engineer",
-        company: "Company name",
-        period: "2019 – 2021",
-        bullets: [
-          "Describe an achievement with a measurable result.",
-          "Describe another responsibility or project you led.",
-        ],
-        tags: ["Internal platform", "Golden paths"],
-      },
-    ],
+    items: cv.experience,
   },
   projects: {
     title: "Projects",
@@ -89,18 +63,9 @@ export default {
   },
   education: {
     title: "Education",
-    items: [
-      {
-        title: "Degree or program name",
-        institution: "Institution name",
-        period: "2014 – 2019",
-      },
-      {
-        title: "Certification name",
-        institution: "Issuing organization",
-        period: "2022",
-      },
-    ],
+    certificationsTitle: "Certifications",
+    items: cv.education,
+    certifications: cv.certifications,
   },
   hobbies: {
     title: "Hobbies",
@@ -113,7 +78,10 @@ export default {
   contact: {
     title: "Contact",
     body: "Want to talk about a project or an opportunity? Find me here:",
-    links: [{ label: "GitHub", href: "https://github.com/jonathanlinenberg" }],
+    links: [
+      { label: "LinkedIn", href: "https://linkedin.com/in/jonathan-linenberg" },
+      { label: "GitHub", href: "https://github.com/jonathanlinenberg" },
+    ],
   },
   footer: "© 2026 Jonathan Linenberg",
 };
