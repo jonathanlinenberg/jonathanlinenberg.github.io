@@ -3,6 +3,9 @@
 Usage (from the repository root):
     .venv-cv/bin/python scripts/build_cv.py
 
+Always writes the public PDFs (no email or phone) to public/cv/. If cv/contact.local.yaml
+exists, also writes application PDFs with the contact details to cv/private/.
+
 Requires the dependencies from cv/requirements.txt.
 """
 
@@ -19,6 +22,8 @@ ROOT = Path(__file__).resolve().parent.parent
 CV_DIR = ROOT / "cv"
 BUILD_DIR = CV_DIR / ".build"
 PUBLIC_CV_DIR = ROOT / "public" / "cv"
+PRIVATE_CV_DIR = CV_DIR / "private"  # git-ignored: PDFs that include email and phone
+CONTACT_FILE = CV_DIR / "contact.local.yaml"  # git-ignored: email and phone
 OUTPUT_NAMES = {"en": "Jonathan-Linenberg-Resume-en.pdf", "es": "Jonathan-Linenberg-CV-es.pdf"}
 
 yaml = YAML(typ="safe")
@@ -51,8 +56,27 @@ def dates(entry: dict[str, Any]) -> dict[str, Any]:
     }
 
 
-def build_document(source: dict[str, Any], design: dict[str, Any], lang: str) -> dict[str, Any]:
+def month_label(value: Any, months: list[str]) -> str:
+    year, month = str(value).split("-")
+    return f"{months[int(month) - 1]} {year}"
+
+
+def period_label(entry: dict[str, Any], locale: dict[str, Any]) -> str:
+    months = locale["abbreviations_for_months"]
+    if "date" in entry:
+        return month_label(entry["date"], months)
+    end = month_label(entry["end"], months) if entry.get("end") else locale["present"]
+    return f"{month_label(entry['start'], months)} – {end}"
+
+
+def build_document(
+    source: dict[str, Any],
+    design: dict[str, Any],
+    lang: str,
+    contact: dict[str, Any] | None = None,
+) -> dict[str, Any]:
     data = localize(source, lang)
+    locale = design["locale"][lang]
     titles = data["sections"]
 
     experience = [
@@ -68,14 +92,17 @@ def build_document(source: dict[str, Any], design: dict[str, Any], lang: str) ->
         )
         for job in data["experience"]
     ]
+    # One line per certification keeps issuer, name and date together for parsers.
     certifications = [
-        drop_empty(
-            {
-                "institution": cert["institution"],
-                "area": f"[{cert['name']}]({cert['url']})" if cert.get("url") else cert["name"],
-                **dates(cert),
-            }
-        )
+        {
+            "label": cert["institution"],
+            "details": ", ".join(
+                [
+                    f"[{cert['name']}]({cert['url']})" if cert.get("url") else cert["name"],
+                    period_label(cert, locale),
+                ]
+            ),
+        }
         for cert in data["certifications"]
     ]
     education = [
@@ -99,17 +126,19 @@ def build_document(source: dict[str, Any], design: dict[str, Any], lang: str) ->
         "cv": {
             "name": profile["name"],
             "location": profile["location"],
+            "website": profile["website"],
+            **(contact or {}),
             "social_networks": profile["social"],
             "sections": {
                 titles["summary"]: [data["summary"]],
-                titles["experience"]: experience,
-                titles["certifications"]: certifications,
-                titles["education"]: education,
                 titles["skills"]: skills,
+                titles["experience"]: experience,
+                titles["education"]: education,
+                titles["certifications"]: certifications,
             },
         },
         "design": design["design"],
-        "locale": design["locale"][lang],
+        "locale": locale,
     }
 
 
@@ -120,26 +149,38 @@ def main() -> int:
     BUILD_DIR.mkdir(exist_ok=True)
     PUBLIC_CV_DIR.mkdir(parents=True, exist_ok=True)
 
+    contact = yaml.load(CONTACT_FILE) if CONTACT_FILE.exists() else None
+    if contact is None:
+        print(f"note: {CONTACT_FILE.relative_to(ROOT)} not found, skipping the application PDFs")
+    PRIVATE_CV_DIR.mkdir(parents=True, exist_ok=True)
+
     for lang, pdf_name in OUTPUT_NAMES.items():
-        document_path = BUILD_DIR / f"cv.{lang}.yaml"
-        with document_path.open("w", encoding="utf-8") as handle:
-            yaml.dump(build_document(source, design, lang), handle)
-        subprocess.run(
-            [
-                str(rendercv),
-                "render",
-                str(document_path),
-                "--output-folder-name",
-                str(BUILD_DIR / f"output-{lang}"),
-                "--pdf-path",
-                str(PUBLIC_CV_DIR / pdf_name),
-                "--dont-generate-markdown",
-                "--dont-generate-html",
-                "--dont-generate-png",
-            ],
-            check=True,
-        )
+        render(rendercv, build_document(source, design, lang), f"public-{lang}", PUBLIC_CV_DIR / pdf_name)
+        if contact:
+            document = build_document(source, design, lang, contact)
+            render(rendercv, document, f"private-{lang}", PRIVATE_CV_DIR / pdf_name)
     return 0
+
+
+def render(rendercv: Path, document: dict[str, Any], name: str, pdf_path: Path) -> None:
+    document_path = BUILD_DIR / f"cv.{name}.yaml"
+    with document_path.open("w", encoding="utf-8") as handle:
+        yaml.dump(document, handle)
+    subprocess.run(
+        [
+            str(rendercv),
+            "render",
+            str(document_path),
+            "--output-folder-name",
+            str(BUILD_DIR / f"output-{name}"),
+            "--pdf-path",
+            str(pdf_path),
+            "--dont-generate-markdown",
+            "--dont-generate-html",
+            "--dont-generate-png",
+        ],
+        check=True,
+    )
 
 
 if __name__ == "__main__":

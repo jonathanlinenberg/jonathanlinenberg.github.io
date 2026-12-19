@@ -1,11 +1,12 @@
 # Single source of truth for the resume PDFs and the portfolio content.
 # Any value written as `{ en: ..., es: ... }` is translated; everything else is shared.
 # Build the PDFs with `npm run cv`. The site reads this file at build time.
-# Contact details (email, phone) are intentionally left out: the repository is public.
+# Email and phone are intentionally not stored here (the repository is public): see cv/contact.example.yaml.
 
 profile:
   name: Jonathan Linenberg
   location: Buenos Aires, Argentina
+  website: https://jonathanlinenberg.github.io
   social:
     - { network: LinkedIn, username: jonathan-linenberg }
     - { network: GitHub, username: jonathanlinenberg }

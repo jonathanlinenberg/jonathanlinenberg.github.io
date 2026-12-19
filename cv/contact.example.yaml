@@ -1,0 +1,4 @@
+# Copy to cv/contact.local.yaml (git-ignored) and fill in your details.
+# `npm run cv` then also writes application PDFs with these details to cv/private/.
+email: name@example.com
+phone: "+54 9 11 0000-0000"

@@ -8,7 +8,7 @@ design:
     left_margin: 2cm
     right_margin: 2cm
     show_page_numbering: true
-    show_last_updated_date: true
+    show_last_updated_date: false
   colors:
     text: rgb(0, 0, 0)
     name: rgb(0, 79, 144)
@@ -24,7 +24,7 @@ design:
     date_and_location_column_alignment: right
   links:
     underline: false
-    use_external_link_icon: true
+    use_external_link_icon: false
   header:
     name_font_family: Source Sans 3
     name_font_size: 24pt
@@ -35,7 +35,7 @@ design:
     horizontal_space_between_connections: 0.5cm
     connections_font_family: Source Sans 3
     separator_between_connections: ''
-    use_icons_for_connections: true
+    use_icons_for_connections: false
     alignment: left
   section_titles:
     type: with-parial-line
@@ -47,7 +47,7 @@ design:
     vertical_space_above: 0.5cm
     vertical_space_below: 0.3cm
   entries:
-    date_and_location_width: 4.15cm
+    date_and_location_width: 0cm
     left_and_right_margin: 0.2cm
     horizontal_space_between_columns: 0.1cm
     vertical_space_between_entries: 1.2em
@@ -66,36 +66,30 @@ design:
     one_line_entry:
       template: '**LABEL:** DETAILS'
     education_entry:
-      main_column_first_row_template: '**INSTITUTION**, AREA'
-      degree_column_template: '**DEGREE**'
-      degree_column_width: 1.8cm
+      main_column_first_row_template: '**INSTITUTION**, AREA (DEGREE) | DATE | LOCATION'
+      degree_column_template: ''
+      degree_column_width: 0cm
       main_column_second_row_template: |-
         SUMMARY
         HIGHLIGHTS
-      date_and_location_column_template: |-
-        LOCATION
-        DATE
+      date_and_location_column_template: ''
     normal_entry:
-      main_column_first_row_template: '**NAME**'
+      main_column_first_row_template: '**NAME** | DATE | LOCATION'
       main_column_second_row_template: |-
         SUMMARY
         HIGHLIGHTS
-      date_and_location_column_template: |-
-        LOCATION
-        DATE
+      date_and_location_column_template: ''
     experience_entry:
-      main_column_first_row_template: '**COMPANY**, POSITION'
+      main_column_first_row_template: '**COMPANY**, POSITION | DATE | LOCATION'
       main_column_second_row_template: |-
         SUMMARY
         HIGHLIGHTS
-      date_and_location_column_template: |-
-        LOCATION
-        DATE
+      date_and_location_column_template: ''
 
 locale:
   en:
     language: en
-    phone_number_format: national
+    phone_number_format: international
     page_numbering_template: NAME - Page PAGE_NUMBER of TOTAL_PAGES
     last_updated_date_template: Last updated in TODAY
     date_template: MONTH_ABBREVIATION YEAR
@@ -105,11 +99,11 @@ locale:
     years: years
     present: present
     to: –
-    abbreviations_for_months: [Jan, Feb, Mar, Apr, May, June, July, Aug, Sept, Oct, Nov, Dec]
+    abbreviations_for_months: [Jan, Feb, Mar, Apr, May, Jun, Jul, Aug, Sep, Oct, Nov, Dec]
     full_names_of_months: [January, February, March, April, May, June, July, August, September, October, November, December]
   es:
     language: en
-    phone_number_format: national
+    phone_number_format: international
     page_numbering_template: NAME - Página PAGE_NUMBER de TOTAL_PAGES
     last_updated_date_template: Última actualización en TODAY
     date_template: MONTH_ABBREVIATION YEAR
