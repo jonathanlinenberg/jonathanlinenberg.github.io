@@ -1,0 +1,14 @@
+import { defineConfig } from "astro/config";
+
+// User site (<user>.github.io): served from the domain root, so no `base`.
+export default defineConfig({
+  site: "https://jonathanlinenberg.github.io",
+  i18n: {
+    defaultLocale: "en",
+    locales: ["en", "es"],
+    routing: {
+      prefixDefaultLocale: true,
+      redirectToDefaultLocale: true,
+    },
+  },
+});
