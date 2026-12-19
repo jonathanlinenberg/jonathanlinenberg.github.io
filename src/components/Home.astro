@@ -1,0 +1,165 @@
+---
+import Layout from "../layouts/Layout.astro";
+import { getLocale, useTranslations } from "../i18n";
+
+const t = useTranslations(getLocale(Astro.url));
+---
+
+<Layout>
+  <section class="hero">
+    <div class="hero-text">
+      <p class="greeting">{t.hero.greeting}</p>
+      <h1>{t.hero.name}</h1>
+      <ul class="roles">{t.hero.roles.map((r) => <li>{r}</li>)}</ul>
+      <p class="tagline">{t.hero.tagline}</p>
+      <a class="cta" href={t.hero.cvHref} download>
+        <span aria-hidden="true">↓</span> {t.hero.downloadCv}
+      </a>
+    </div>
+    <figure class="photo">
+      <img src={t.hero.photo.src} alt={t.hero.photo.alt} width="400" height="500" />
+    </figure>
+  </section>
+
+  <section id="about">
+    <h2><span>01</span> {t.about.title}</h2>
+    <p class="lead">{t.about.body}</p>
+    <h3 class="mono-title">{t.about.stackTitle}</h3>
+    <ul class="tags">{t.about.stack.map((s) => <li>{s}</li>)}</ul>
+  </section>
+
+  <section id="experience">
+    <h2><span>02</span> {t.experience.title}</h2>
+    <ol class="timeline">
+      {
+        t.experience.items.map((e) => (
+          <li>
+            <div class="meta">
+              <span class="period">{e.period}</span>
+              <h3>{e.role} <span class="at">@ {e.company}</span></h3>
+            </div>
+            <ul class="bullets">{e.bullets.map((b) => <li>{b}</li>)}</ul>
+            <ul class="tags">{e.tags.map((tag) => <li>{tag}</li>)}</ul>
+          </li>
+        ))
+      }
+    </ol>
+  </section>
+
+  <section id="projects">
+    <h2><span>03</span> {t.projects.title}</h2>
+    <div class="grid">
+      {
+        t.projects.items.map((p) => (
+          <article class="card">
+            <h3>{p.name}</h3>
+            <p>{p.description}</p>
+            <ul class="tags">{p.tags.map((tag) => <li>{tag}</li>)}</ul>
+            <a href={p.href} target="_blank" rel="noopener noreferrer">{t.projects.viewSource} →</a>
+          </article>
+        ))
+      }
+    </div>
+  </section>
+
+  <section id="education">
+    <h2><span>04</span> {t.education.title}</h2>
+    <ul class="edu">
+      {
+        t.education.items.map((e) => (
+          <li>
+            <span class="period">{e.period}</span>
+            <div>
+              <h3>{e.title}</h3>
+              <p>{e.institution}</p>
+            </div>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+
+  <section id="hobbies">
+    <h2><span>05</span> {t.hobbies.title}</h2>
+    <div class="grid">
+      {
+        t.hobbies.items.map((h) => (
+          <article class="card hobby">
+            <span class="icon" aria-hidden="true">{h.icon}</span>
+            <h3>{h.name}</h3>
+            <p>{h.description}</p>
+          </article>
+        ))
+      }
+    </div>
+  </section>
+
+  <section id="contact">
+    <h2><span>06</span> {t.contact.title}</h2>
+    <p class="lead">{t.contact.body}</p>
+    <ul class="contact">
+      {t.contact.links.map((l) => <li><a href={l.href} target="_blank" rel="noopener noreferrer">{l.label}</a></li>)}
+    </ul>
+  </section>
+</Layout>
+
+<style>
+  section { padding: 4rem 0 1rem; scroll-margin-top: 4rem; }
+  h2 { font-family: var(--mono); font-size: 1.5rem; margin: 0 0 1.5rem; }
+  h2 span { color: var(--accent); margin-right: 0.4rem; font-size: 1rem; }
+  h3 { margin: 0; font-size: 1.05rem; }
+  .mono-title { font-family: var(--mono); font-size: 0.85rem; color: var(--muted); margin: 1.5rem 0 0.6rem; font-weight: 500; }
+  .lead { max-width: 44rem; color: var(--muted); font-size: 1.05rem; }
+
+  .hero { display: grid; grid-template-columns: 1fr auto; gap: 3rem; align-items: center; padding: 5rem 0 2rem; }
+  .greeting { font-family: var(--mono); color: var(--accent); margin: 0; }
+  h1 { font-size: clamp(2.4rem, 7vw, 4.4rem); line-height: 1.05; margin: 0.3rem 0 1rem; }
+  .roles { list-style: none; display: flex; flex-wrap: wrap; gap: 0.5rem; padding: 0; margin: 0 0 1.2rem; }
+  .roles li { font-family: var(--mono); font-size: 0.85rem; padding: 0.2rem 0.7rem; border: 1px solid var(--accent); color: var(--accent); background: var(--accent-dim); border-radius: 0.3rem; }
+  .tagline { max-width: 34rem; font-size: 1.2rem; color: var(--muted); }
+  .cta {
+    display: inline-block;
+    margin-top: 1.2rem;
+    padding: 0.7rem 1.4rem;
+    border-radius: 0.4rem;
+    background: var(--accent);
+    color: #04140d;
+    font-weight: 700;
+    text-decoration: none;
+    transition: transform 0.15s, box-shadow 0.15s;
+  }
+  .cta:hover { transform: translateY(-2px); box-shadow: 0 6px 24px rgba(61, 220, 151, 0.35); }
+  .photo { margin: 0; padding: 0.5rem; border: 1px solid var(--accent); border-radius: 0.6rem; background: var(--surface); box-shadow: 0 0 0 6px var(--accent-dim); }
+  .photo img { display: block; width: 14rem; height: auto; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 0.3rem; }
+  @media (max-width: 44rem) {
+    .hero { grid-template-columns: 1fr; padding-top: 3rem; }
+    .photo { justify-self: start; order: -1; }
+    .photo img { width: 10rem; }
+  }
+
+  .tags { list-style: none; display: flex; flex-wrap: wrap; gap: 0.4rem; padding: 0; margin: 0; }
+  .tags li { font-family: var(--mono); font-size: 0.75rem; padding: 0.15rem 0.6rem; border-radius: 0.3rem; border: 1px solid var(--border); color: var(--accent-2); background: var(--surface); }
+
+  .timeline { list-style: none; margin: 0; padding: 0 0 0 1.5rem; border-left: 2px solid var(--border); }
+  .timeline > li { position: relative; padding-bottom: 2rem; }
+  .timeline > li::before { content: ""; position: absolute; left: calc(-1.5rem - 6px); top: 0.45rem; width: 10px; height: 10px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 4px var(--accent-dim); }
+  .period { font-family: var(--mono); font-size: 0.8rem; color: var(--warn); }
+  .at { color: var(--muted); font-weight: 400; }
+  .bullets { margin: 0.5rem 0 0.8rem; padding-left: 1.1rem; color: var(--muted); }
+
+  .grid { display: grid; gap: 1.2rem; grid-template-columns: repeat(auto-fill, minmax(17rem, 1fr)); }
+  .card { background: var(--surface); border: 1px solid var(--border); border-radius: 0.6rem; padding: 1.3rem; transition: transform 0.15s, border-color 0.15s; }
+  .card:hover { transform: translateY(-3px); border-color: var(--accent); }
+  .card p { margin: 0.4rem 0 1rem; color: var(--muted); }
+  .card a { color: var(--accent); text-decoration: none; font-family: var(--mono); font-size: 0.85rem; }
+  .card .tags { margin-bottom: 1rem; }
+  .hobby .icon { font-size: 1.8rem; }
+  .hobby p { margin-bottom: 0; }
+
+  .edu { list-style: none; padding: 0; margin: 0; display: grid; gap: 1rem; }
+  .edu li { display: grid; grid-template-columns: 7rem 1fr; gap: 1rem; padding: 1rem 1.2rem; background: var(--surface); border: 1px solid var(--border); border-left: 3px solid var(--accent); border-radius: 0.4rem; }
+  .edu p { margin: 0.2rem 0 0; color: var(--muted); }
+
+  .contact { list-style: none; display: flex; gap: 1rem; padding: 0; }
+  .contact a { color: var(--accent); font-family: var(--mono); }
+</style>

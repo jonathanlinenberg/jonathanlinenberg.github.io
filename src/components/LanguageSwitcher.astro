@@ -1,0 +1,48 @@
+---
+import { getLocale, switchLocalePath, useTranslations, type Locale } from "../i18n";
+
+const locale = getLocale(Astro.url);
+const t = useTranslations(locale);
+const options: { code: Locale; flag: string; label: string }[] = [
+  { code: "en", flag: "🇺🇸", label: "English" },
+  { code: "es", flag: "🇦🇷", label: "Español" },
+];
+---
+
+<div class="lang" role="group" aria-label={t.nav.language}>
+  {
+    options.map((o) => (
+      <a
+        href={switchLocalePath(Astro.url, o.code)}
+        hreflang={o.code}
+        lang={o.code}
+        title={o.label}
+        aria-label={o.label}
+        aria-current={o.code === locale ? "true" : undefined}
+      >
+        <span aria-hidden="true">{o.flag}</span>
+        <span class="code">{o.code.toUpperCase()}</span>
+      </a>
+    ))
+  }
+</div>
+
+<style>
+  .lang { display: flex; gap: 0.3rem; }
+  a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0.25rem 0.6rem;
+    border: 1px solid var(--border);
+    border-radius: 0.4rem;
+    font-family: var(--mono);
+    font-size: 0.8rem;
+    text-decoration: none;
+    color: var(--muted);
+    opacity: 0.7;
+    transition: opacity 0.15s, border-color 0.15s;
+  }
+  a:hover { opacity: 1; border-color: var(--accent); }
+  a[aria-current="true"] { opacity: 1; color: var(--accent); border-color: var(--accent); background: var(--accent-dim); }
+</style>
