@@ -44,14 +44,18 @@ const t = useTranslations(getLocale(Astro.url));
       {
         t.experience.items.map((e) => (
           <li>
-            <div class="meta">
-              <span class="period">{e.period}</span>
-              <h3>{e.role} <span class="at">@ {e.company}</span></h3>
-              <span class="where">{e.location}</span>
-            </div>
-            {e.summary && <p class="job-summary">{e.summary}</p>}
-            <ul class="bullets">{e.bullets.map((b) => <li>{b}</li>)}</ul>
-            <ul class="tags">{e.tags.map((tag) => <li>{tag}</li>)}</ul>
+            <details>
+              <summary>
+                <span class="period">{e.period}</span>
+                <span class="job-title">{e.role} <span class="at">@ {e.company}</span></span>
+                <span class="where">{e.location}</span>
+                <span class="chips">{e.tags.map((tag) => <span class="chip">{tag}</span>)}</span>
+              </summary>
+              <div class="job-body">
+                {e.summary && <p class="job-summary">{e.summary}</p>}
+                <ul class="bullets">{e.bullets.map((b) => <li>{b}</li>)}</ul>
+              </div>
+            </details>
           </li>
         ))
       }
@@ -171,6 +175,16 @@ const t = useTranslations(getLocale(Astro.url));
   .timeline > li { position: relative; padding-bottom: 2rem; }
   .timeline > li::before { content: ""; position: absolute; left: calc(-1.5rem - 6px); top: 0.45rem; width: 10px; height: 10px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 4px var(--accent-dim); }
   .period { font-family: var(--mono); font-size: 0.8rem; color: var(--warn); }
+  .timeline summary { list-style: none; cursor: pointer; display: grid; gap: 0.25rem; position: relative; max-width: 46rem; }
+  .timeline summary::-webkit-details-marker { display: none; }
+  .job-title::before { content: "▸"; display: inline-block; margin-right: 0.5rem; color: var(--accent); transition: transform 0.15s; }
+  .timeline details[open] .job-title::before { transform: rotate(90deg); }
+  .timeline summary:hover .job-title, .timeline summary:focus-visible .job-title { color: var(--accent); }
+  .timeline summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; border-radius: 0.3rem; }
+  .job-title { font-size: 1.05rem; font-weight: 700; }
+  .chips { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 0.3rem; }
+  .chip { font-family: var(--mono); font-size: 0.75rem; padding: 0.15rem 0.6rem; border-radius: 0.3rem; border: 1px solid var(--border); color: var(--accent-2); background: var(--surface); }
+  .job-body { margin-top: 0.8rem; padding-left: 0.9rem; border-left: 2px solid var(--accent-dim); }
   .at { color: var(--muted); font-weight: 400; }
   .where { font-family: var(--mono); font-size: 0.78rem; color: var(--muted); }
   .job-summary { margin: 0.4rem 0 0; color: var(--text); }
