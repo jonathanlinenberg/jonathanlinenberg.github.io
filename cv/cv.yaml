@@ -20,14 +20,17 @@ sections:
 
 summary:
   en: >-
-    Senior SRE/Platform Engineer with 10+ years operating and scaling Kubernetes and cloud
-    platforms (AWS). Deep experience in CI/CD (GitLab/Jenkins/ArgoCD), observability, and
-    container hardening. Focused on reliability, security, and cost efficiency for engineering teams.
+    Senior DevOps Engineer with 10+ years of experience and an SRE and Platform Engineering
+    background. Builds and automates Kubernetes and AWS platforms, CI/CD pipelines
+    (GitLab/Jenkins/ArgoCD) and infrastructure as code (Terraform), with container security,
+    observability and cost efficiency built in. Focused on fast, reliable and secure delivery
+    for engineering teams.
   es: >-
-    SRE/Platform Engineer Senior con más de 10 años operando y escalando plataformas de Kubernetes
-    y nube (AWS). Amplia experiencia en CI/CD (GitLab/Jenkins/ArgoCD), observabilidad y
-    hardening de contenedores. Enfocado en confiabilidad, seguridad y eficiencia de costos para
-    equipos de ingeniería.
+    Senior DevOps Engineer con más de 10 años de experiencia y trayectoria en SRE y Platform
+    Engineering. Construye y automatiza plataformas de Kubernetes y AWS, pipelines de CI/CD
+    (GitLab/Jenkins/ArgoCD) e infraestructura como código (Terraform), con seguridad de
+    contenedores, observabilidad y eficiencia de costos desde el diseño. Enfocado en una
+    entrega rápida, confiable y segura para equipos de ingeniería.
 
 experience:
   - company: Global Logic (Hitachi Group) - Everbridge
@@ -148,21 +151,21 @@ education:
     end: 2002-12
 
 skills:
-  - label: { en: Languages, es: Idiomas }
-    items:
-      - { en: English (fluent), es: Inglés (fluido) }
-      - { en: Spanish (native), es: Español (nativo) }
-  - label: Kubernetes
-    items: [EKS, Rancher]
-  - label: { en: Containers, es: Contenedores }
-    items: [Docker, WASM, Helm]
   - label: CI/CD
     items: [GitLab, Jenkins, ArgoCD]
   - label: IaC
     items: [Terraform]
-  - label: { en: Observability, es: Observabilidad }
-    items: [Datadog, Prometheus, Grafana, Wavefront, Sumo Logic]
+  - label: Kubernetes
+    items: [EKS, Rancher]
+  - label: { en: Containers, es: Contenedores }
+    items: [Docker, WASM, Helm]
   - label: Cloud
     items: [AWS]
   - label: { en: Container security, es: Seguridad de contenedores }
     items: [Trivy, Snyk]
+  - label: { en: Observability, es: Observabilidad }
+    items: [Datadog, Prometheus, Grafana, Wavefront, Sumo Logic]
+  - label: { en: Languages, es: Idiomas }
+    items:
+      - { en: English (fluent), es: Inglés (fluido) }
+      - { en: Spanish (native), es: Español (nativo) }
