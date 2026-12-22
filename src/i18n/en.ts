@@ -20,9 +20,9 @@ export default {
   hero: {
     greeting: "Hi, I'm",
     name: "Jonathan Linenberg",
-    roles: ["SRE", "Platform Engineering", "DevOps"],
+    roles: ["DevOps", "Platform Engineering", "SRE"],
     location: cv.location,
-    tagline: "Senior SRE / Platform Engineer: reliable, secure and cost-efficient Kubernetes and cloud platforms.",
+    tagline: "Senior DevOps Engineer with an SRE and Platform Engineering background: automated, secure and cost-efficient delivery on Kubernetes and the cloud.",
     downloadCv: "Download my resume",
     cvHref: "/cv/Jonathan-Linenberg-Resume-en.pdf",
     photo: { src: "/images/profile.webp", alt: "Portrait of Jonathan Linenberg" },

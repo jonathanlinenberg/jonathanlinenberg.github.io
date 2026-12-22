@@ -21,9 +21,9 @@ const es: typeof en = {
   hero: {
     greeting: "Hola, soy",
     name: "Jonathan Linenberg",
-    roles: ["SRE", "Platform Engineering", "DevOps"],
+    roles: ["DevOps", "Platform Engineering", "SRE"],
     location: cv.location,
-    tagline: "SRE / Platform Engineer Senior: plataformas de Kubernetes y nube confiables, seguras y eficientes en costos.",
+    tagline: "Senior DevOps Engineer con trayectoria en SRE y Platform Engineering: entrega automatizada, segura y eficiente en costos sobre Kubernetes y la nube.",
     downloadCv: "Descargá mi currículum",
     cvHref: "/cv/Jonathan-Linenberg-CV-es.pdf",
     photo: { src: "/images/profile.webp", alt: "Retrato de Jonathan Linenberg" },
